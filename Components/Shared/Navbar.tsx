@@ -82,7 +82,7 @@ export default function Navbar() {
           </ul>
 
           {/* Action Buttons */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Search */}
             <motion.button
               whileHover={{ scale: 1.08 }}
@@ -91,7 +91,7 @@ export default function Navbar() {
               aria-label="Search"
               className="w-8 h-8 rounded-full grid place-items-center text-neutral-700 hover:text-black transition-colors"
             >
-              <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <circle cx="11" cy="11" r="8" />
                 <path d="M21 21l-4.35-4.35" />
               </svg>
@@ -105,7 +105,7 @@ export default function Navbar() {
               aria-label="Cart"
               className="relative w-8 h-8 rounded-full grid place-items-center text-neutral-700 hover:text-black transition-colors"
             >
-              <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <path d="M16 10a4 4 0 01-8 0" />
@@ -118,8 +118,8 @@ export default function Navbar() {
               </span>
             </motion.button>
 
-            {/* Consultation CTA */}
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
+            {/* Consultation CTA (Visible on tablet & desktop) */}
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} className="hidden sm:block">
               <Link
                 href="#contact"
                 className="bg-[#0b5c63] hover:bg-[#07474c] text-white text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-medium flex items-center gap-2 shadow-sm transition-colors whitespace-nowrap"
@@ -134,18 +134,18 @@ export default function Navbar() {
               </Link>
             </motion.div>
 
-            {/* Mobile Menu Toggle */}
+            {/* Mobile Menu Toggle (3 equal horizontal bars matching reference) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden w-8 h-8 rounded-full grid place-items-center text-neutral-800"
+              className="lg:hidden w-8 h-8 rounded-full grid place-items-center text-neutral-900"
             >
-              <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (
-                  <path d="M4 4l12 12M4 16L16 4" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 ) : (
-                  <path d="M3 6h14M3 10h14M3 14h14" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 )}
               </svg>
             </button>
