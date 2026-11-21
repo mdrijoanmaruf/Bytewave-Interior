@@ -17,7 +17,7 @@ export default function DiscountBanner() {
           <p className="text-[11px] font-semibold tracking-wider text-amber uppercase">
             Complimentary Design Consultation
           </p>
-          <h2 className="font-serif font-semibold text-3xl sm:text-4xl leading-tight mt-1 text-white">
+          <h2 className="font-bold text-2xl sm:text-3xl lg:text-4xl leading-tight mt-1 text-white">
             Ready to Transform
             <br />
             Your Home or Office?
