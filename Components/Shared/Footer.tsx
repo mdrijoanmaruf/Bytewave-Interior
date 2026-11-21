@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, FormEvent } from "react";
+import { motion } from "framer-motion";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -17,7 +18,13 @@ export default function Footer() {
 
   return (
     <footer id="contact" className="bg-[#06292d] text-white">
-      <div className="max-w-[1200px] mx-auto px-5 py-12 grid md:grid-cols-3 gap-8 text-sm">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-30px" }}
+        transition={{ duration: 0.6 }}
+        className="max-w-[1200px] mx-auto px-5 py-12 grid md:grid-cols-3 gap-8 text-sm"
+      >
         {/* Brand Information */}
         <div>
           <p className="text-2xl font-semibold tracking-tight text-[#0b6b73]">
@@ -66,19 +73,21 @@ export default function Footer() {
             placeholder="Your email"
             className="rounded-full px-4 py-2.5 text-black bg-white focus:outline-none focus:ring-2 focus:ring-[#f08a1c] text-sm"
           />
-          <button
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.96 }}
             type="submit"
-            className="bg-[#f08a1c] hover:bg-[#d97712] text-black rounded-full py-2.5 font-medium transition-colors text-sm shadow-sm"
+            className="bg-[#f08a1c] hover:bg-[#d97712] text-black rounded-full py-2.5 font-medium transition-colors text-sm shadow-sm cursor-pointer"
           >
             Get Started
-          </button>
+          </motion.button>
           {statusMsg && (
             <p id="msg" className="text-emerald-300 text-xs mt-1" role="status">
               {statusMsg}
             </p>
           )}
         </form>
-      </div>
+      </motion.div>
 
       <div className="border-t border-white/10 max-w-[1200px] mx-auto px-5">
         <p className="text-center text-white/50 text-xs py-6">

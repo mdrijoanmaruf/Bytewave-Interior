@@ -1,9 +1,18 @@
+"use client";
+
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function DiscountBanner() {
   return (
     <section className="max-w-[1000px] mx-auto px-5 py-12">
-      <div className="rounded-2xl overflow-hidden relative flex items-center justify-between p-8 sm:p-12 min-h-[220px] bg-[#06292d] shadow-xl">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="rounded-2xl overflow-hidden relative flex items-center justify-between p-8 sm:p-12 min-h-[220px] bg-[#06292d] shadow-xl"
+      >
         <div className="text-white z-10 max-w-md">
           <p className="text-[11px] font-semibold tracking-wider text-amber uppercase">
             Weekend Discount
@@ -13,16 +22,26 @@ export default function DiscountBanner() {
             <br />
             and Home Decor
           </h2>
-          <Link
-            href="#products"
-            className="inline-block mt-5 bg-amber hover:bg-[#d97712] text-black text-xs font-semibold px-6 py-2.5 rounded-full transition-colors shadow-sm"
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="inline-block mt-5"
           >
-            Shop Now
-          </Link>
+            <Link
+              href="#products"
+              className="inline-block bg-amber hover:bg-[#d97712] text-black text-xs font-semibold px-6 py-2.5 rounded-full transition-colors shadow-sm"
+            >
+              Shop Now
+            </Link>
+          </motion.div>
         </div>
 
         {/* Decorative Sofa & Lamp Illustration */}
-        <svg
+        <motion.svg
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
           className="hidden sm:block shrink-0"
           width="260"
           height="190"
@@ -47,8 +66,8 @@ export default function DiscountBanner() {
             strokeWidth="6"
           />
           <path d="M40 90q-10-30 10-50 10 20 5 50z" fill="#3c8a45" />
-        </svg>
-      </div>
+        </motion.svg>
+      </motion.div>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 export default function WhyChooseUs() {
   const [customerCount, setCustomerCount] = useState(0);
@@ -38,7 +39,12 @@ export default function WhyChooseUs() {
     <section className="relative max-w-[1200px] mx-auto px-5 py-16">
       <div className="grid lg:grid-cols-2 gap-10 items-center">
         {/* Left Information */}
-        <div>
+        <motion.div
+          initial={{ opacity: 0, x: -25 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="font-serif font-semibold text-3xl sm:text-4xl leading-tight text-[#111111]">
             What Makes Us
             <br />
@@ -52,19 +58,33 @@ export default function WhyChooseUs() {
           </p>
 
           <div className="flex gap-4 mt-8">
-            <div className="bg-teal text-white rounded-xl p-4 w-40 h-36 flex flex-col justify-between shadow-md">
+            <motion.div
+              whileHover={{ scale: 1.04 }}
+              transition={{ duration: 0.2 }}
+              className="bg-teal text-white rounded-xl p-4 w-40 h-36 flex flex-col justify-between shadow-md"
+            >
               <span className="text-xs font-medium opacity-90">• Happy Customer</span>
-              <span className="text-3xl font-semibold">${customerCount}k+</span>
-            </div>
-            <div className="card p-4 w-40 h-36 flex flex-col justify-between rounded-xl shadow-md border border-black/5">
+              <span className="text-3xl font-semibold">{customerCount}k+</span>
+            </motion.div>
+            <motion.div
+              whileHover={{ scale: 1.04 }}
+              transition={{ duration: 0.2 }}
+              className="card p-4 w-40 h-36 flex flex-col justify-between rounded-xl shadow-md border border-black/5"
+            >
               <span className="text-xs font-medium text-[var(--muted)]">• Our Quality Products</span>
               <span className="text-3xl font-semibold text-[#111111]">{productCount}k+</span>
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Illustration with Dark Teal accent */}
-        <div className="relative">
+        <motion.div
+          initial={{ opacity: 0, x: 25 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6 }}
+          className="relative"
+        >
           <div className="hidden lg:block absolute -right-5 -top-5 -bottom-5 w-3/4 bg-[#06292d] rounded-2xl" />
           <svg
             className="relative w-full rounded-xl shadow-lg"
@@ -85,7 +105,7 @@ export default function WhyChooseUs() {
             <ellipse cx="50" cy="150" rx="24" ry="10" fill="#e8e2d0" />
             <circle cx="240" cy="250" r="30" fill="#e7d3a3" />
           </svg>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

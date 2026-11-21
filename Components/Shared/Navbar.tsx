@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -67,10 +68,12 @@ export default function Navbar() {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-3">
-            <button
+            <motion.button
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
               type="button"
               aria-label="Search"
-              className="w-9 h-9 grid place-items-center rounded-full bg-white/20 lg:bg-white/10 lg:text-white text-[#0b6b73] hover:scale-105 transition-transform"
+              className="w-9 h-9 grid place-items-center rounded-full bg-white/20 lg:bg-white/10 lg:text-white text-[#0b6b73] transition-colors"
             >
               <svg
                 width="18"
@@ -82,12 +85,14 @@ export default function Navbar() {
                 <circle cx="8" cy="8" r="6" />
                 <path d="M13 13l4 4" />
               </svg>
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
               type="button"
               aria-label="Cart"
-              className="relative w-9 h-9 grid place-items-center rounded-full bg-white/20 lg:bg-white/10 lg:text-white text-[#0b6b73] hover:scale-105 transition-transform"
+              className="relative w-9 h-9 grid place-items-center rounded-full bg-white/20 lg:bg-white/10 lg:text-white text-[#0b6b73] transition-colors"
             >
               <svg
                 width="18"
@@ -105,25 +110,33 @@ export default function Navbar() {
               >
                 {cartCount}
               </span>
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
               type="button"
               aria-label="Wishlist"
-              className="hidden sm:grid w-9 h-9 place-items-center rounded-full bg-white/20 lg:bg-white/10 lg:text-white text-[#0b6b73] hover:scale-105 transition-transform text-sm"
+              className="hidden sm:grid w-9 h-9 place-items-center rounded-full bg-white/20 lg:bg-white/10 lg:text-white text-[#0b6b73] transition-colors text-sm"
             >
               ♡
-            </button>
+            </motion.button>
 
-            <Link
-              href="#contact"
-              className="bg-[#0b6b73] text-white text-sm px-5 py-2.5 rounded-full hover:bg-[#085258] transition-colors shadow-sm whitespace-nowrap"
+            <motion.div
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
             >
-              Get Started
-            </Link>
+              <Link
+                href="#contact"
+                className="bg-[#0b6b73] text-white text-sm px-5 py-2.5 rounded-full hover:bg-[#085258] transition-colors shadow-sm whitespace-nowrap block"
+              >
+                Get Started
+              </Link>
+            </motion.div>
 
             {/* Mobile Menu Toggle */}
-            <button
+            <motion.button
+              whileTap={{ scale: 0.9 }}
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation menu"
@@ -142,62 +155,70 @@ export default function Navbar() {
                   <path d="M3 6h14M3 10h14M3 14h14" />
                 )}
               </svg>
-            </button>
+            </motion.button>
           </div>
         </nav>
 
-        {/* Mobile Dropdown */}
-        {mobileMenuOpen && (
-          <div className="md:hidden pb-5 pt-2 border-t border-black/5">
-            <ul className="flex flex-col gap-3 text-sm font-medium">
-              <li>
-                <Link
-                  href="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-1 hover:text-[#f08a1c]"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#products"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-1 text-[#f08a1c]"
-                >
-                  Shop
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#collections"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-1 hover:text-[#f08a1c]"
-                >
-                  Categories
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-1 hover:text-[#f08a1c]"
-                >
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="#blog"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-1 hover:text-[#f08a1c]"
-                >
-                  Blog
-                </Link>
-              </li>
-            </ul>
-          </div>
-        )}
+        {/* Mobile Dropdown with AnimatePresence */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="md:hidden overflow-hidden pb-5 pt-2 border-t border-black/5"
+            >
+              <ul className="flex flex-col gap-3 text-sm font-medium">
+                <li>
+                  <Link
+                    href="/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-1 hover:text-[#f08a1c]"
+                  >
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="#products"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-1 text-[#f08a1c]"
+                  >
+                    Shop
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="#collections"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-1 hover:text-[#f08a1c]"
+                  >
+                    Categories
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="#contact"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-1 hover:text-[#f08a1c]"
+                  >
+                    Contact
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="#blog"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-1 hover:text-[#f08a1c]"
+                  >
+                    Blog
+                  </Link>
+                </li>
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );
