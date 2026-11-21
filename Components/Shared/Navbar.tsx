@@ -1,22 +1,52 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cartCount] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 15);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="relative w-full z-40 pt-4 sm:pt-6 px-4 sm:px-6">
-      {/* Background split behind header matching hero */}
-      <div className="absolute inset-y-0 right-0 w-full lg:w-[42%] xl:w-[38%] bg-[#08383c] hidden md:block pointer-events-none" />
-      <div className="absolute inset-y-0 left-0 right-0 lg:right-[42%] xl:right-[38%] bg-[#f7f9f9] pointer-events-none" />
+    <header
+      className={`sticky top-0 w-full z-50 transition-all duration-300 ${
+        isScrolled
+          ? "pt-3 pb-2.5 px-4 sm:px-6"
+          : "pt-5 sm:pt-6 pb-2 px-4 sm:px-6"
+      }`}
+    >
+      {/* Background split behind header matching hero only when at top */}
+      <div
+        className={`absolute inset-y-0 right-0 w-full lg:w-[42%] xl:w-[38%] bg-[#08383c] hidden md:block pointer-events-none transition-opacity duration-300 ${
+          isScrolled ? "opacity-0" : "opacity-100"
+        }`}
+      />
+      <div
+        className={`absolute inset-y-0 left-0 right-0 lg:right-[42%] xl:right-[38%] bg-[#f7f9f9] pointer-events-none transition-opacity duration-300 ${
+          isScrolled ? "opacity-0" : "opacity-100"
+        }`}
+      />
 
       {/* Floating White Pill Container */}
       <div className="relative max-w-[1240px] mx-auto">
-        <nav className="bg-white rounded-full py-2.5 px-4 sm:px-6 shadow-sm border border-neutral-100/80 flex items-center justify-between gap-4">
+        <nav
+          className={`bg-white/95 backdrop-blur-md rounded-full px-4 sm:px-6 transition-all duration-300 flex items-center justify-between gap-4 ${
+            isScrolled
+              ? "py-2 sm:py-2.5 shadow-lg border border-neutral-200/90"
+              : "py-2.5 shadow-sm border border-neutral-100/80"
+          }`}
+        >
           {/* Logo */}
           <Link
             href="/"

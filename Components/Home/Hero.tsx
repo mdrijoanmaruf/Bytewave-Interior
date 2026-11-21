@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 export default function Hero() {
     return (
-        <section className="relative overflow-x-clip pt-4 sm:pt-8 pb-16 lg:pb-24">
+        <section className="relative overflow-x-clip pt-6 sm:pt-10 pb-16 lg:pb-24">
             {/* Background split: Deep architectural dark teal on the right, soft off-white on the left */}
             <div className="absolute inset-y-0 right-0 w-full lg:w-[42%] xl:w-[38%] bg-[#08383c] hidden md:block pointer-events-none" />
             <div className="absolute inset-y-0 left-0 right-0 lg:right-[42%] xl:right-[38%] bg-[#f7f9f9] pointer-events-none" />
@@ -57,19 +56,19 @@ export default function Hero() {
 
                         {/* Two Action Buttons - Full-width stacked on mobile, inline on desktop */}
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-6 sm:mt-8">
-                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
+                            <div className="w-full sm:w-auto">
                                 <Link
                                     href="#collections"
-                                    className="w-full sm:w-auto bg-[#0b5c63] hover:bg-[#07474c] text-white text-xs sm:text-sm font-semibold py-3 sm:py-3.5 px-6 rounded-full flex items-center justify-center gap-2 shadow-sm transition-colors text-center"
+                                    className="w-full sm:w-auto bg-[#0b5c63] hover:bg-[#07474c] text-white text-xs sm:text-sm font-semibold py-3 sm:py-3.5 px-6 rounded-full flex items-center justify-center gap-2 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] text-center"
                                 >
                                     <span>Explore Spaces</span>
                                     <span>→</span>
                                 </Link>
-                            </motion.div>
-                            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="w-full sm:w-auto">
+                            </div>
+                            <div className="w-full sm:w-auto">
                                 <Link
                                     href="#contact"
-                                    className="w-full sm:w-auto bg-white hover:bg-neutral-50 text-neutral-800 border border-neutral-300 text-xs sm:text-sm font-semibold py-3 sm:py-3.5 px-6 rounded-full flex items-center justify-center gap-2 shadow-sm transition-colors text-center"
+                                    className="w-full sm:w-auto bg-white hover:bg-neutral-50 text-neutral-800 border border-neutral-300 text-xs sm:text-sm font-semibold py-3 sm:py-3.5 px-6 rounded-full flex items-center justify-center gap-2 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98] text-center"
                                 >
                                     <svg className="w-4 h-4 text-[#0b5c63]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2" strokeWidth="2" />
@@ -79,7 +78,7 @@ export default function Hero() {
                                     </svg>
                                     <span>Book Consultation</span>
                                 </Link>
-                            </motion.div>
+                            </div>
                         </div>
 
                         {/* Three Stats Counters (Desktop view inside left column) */}
@@ -140,38 +139,39 @@ export default function Hero() {
                                 alt="Interior Architecture Living Room Project"
                                 fill
                                 priority
-                                sizes="(max-width: 640px) 320px, (max-width: 1024px) 450px, 480px"
+                                quality={95}
+                                sizes="(max-width: 640px) 380px, (max-width: 1024px) 450px, 480px"
                                 className="object-cover object-center transition-transform duration-700 hover:scale-105"
                             />
                         </div>
 
-                        {/* Floating "Watch Our Design Story" Card (Bottom-left of arch on mobile, right on desktop) */}
-                        <motion.div
-                            whileHover={{ y: -4 }}
-                            className="absolute left-2 xs:left-4 sm:left-auto sm:-right-4 lg:-right-6 bottom-3 sm:bottom-auto sm:top-[55%] sm:-translate-y-1/2 bg-white rounded-2xl p-2.5 sm:p-3 shadow-2xl flex items-center gap-3 max-w-[205px] sm:max-w-[215px] z-20 border border-neutral-100"
-                        >
-                            <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 shadow-inner">
-                                <Image
-                                    src="/products/story-video-thumb.jpg"
-                                    alt="Watch Our Design Story"
-                                    fill
-                                    className="object-cover"
-                                />
-                                <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
-                                    <div className="w-6 h-6 rounded-full bg-white/95 grid place-items-center text-[#0b5c63] text-[9px] shadow-sm font-bold pl-0.5">
-                                        ▶
+                        {/* Floating "Watch Our Design Story" Card (Separated position from hover to prevent jitter) */}
+                        <div className="absolute left-2 xs:left-4 sm:left-auto sm:-right-4 lg:-right-6 bottom-3 sm:bottom-auto sm:top-[55%] sm:-translate-y-1/2 z-20">
+                            <div className="bg-white rounded-2xl p-2.5 sm:p-3 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-3 max-w-[205px] sm:max-w-[215px] border border-neutral-100 hover:border-neutral-200 cursor-pointer">
+                                <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 shadow-inner">
+                                    <Image
+                                        src="/products/story-video-thumb.jpg"
+                                        alt="Watch Our Design Story"
+                                        fill
+                                        quality={95}
+                                        className="object-cover"
+                                    />
+                                    <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
+                                        <div className="w-6 h-6 rounded-full bg-white/95 grid place-items-center text-[#0b5c63] text-[9px] shadow-sm font-bold pl-0.5">
+                                            ▶
+                                        </div>
                                     </div>
                                 </div>
+                                <div>
+                                    <p className="text-xs font-bold text-neutral-900 leading-tight">
+                                        Watch Our
+                                        <br />
+                                        Design Story
+                                    </p>
+                                    <p className="text-[10px] text-neutral-500 mt-1 font-medium">1:45 Min</p>
+                                </div>
                             </div>
-                            <div>
-                                <p className="text-xs font-bold text-neutral-900 leading-tight">
-                                    Watch Our
-                                    <br />
-                                    Design Story
-                                </p>
-                                <p className="text-[10px] text-neutral-500 mt-1 font-medium">1:45 Min</p>
-                            </div>
-                        </motion.div>
+                        </div>
                     </div>
 
                     {/* Three Stats Counters (Mobile view below the Arch Image, matching Screen 1) */}
