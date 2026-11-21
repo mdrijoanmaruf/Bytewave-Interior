@@ -1,0 +1,90 @@
+"use client";
+
+import Link from "next/link";
+import { useState, FormEvent } from "react";
+
+export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [statusMsg, setStatusMsg] = useState("");
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setStatusMsg(`Thanks! We’ll send design offers to ${email.trim()}.`);
+      setEmail("");
+    }
+  };
+
+  return (
+    <footer id="contact" className="bg-[#06292d] text-white">
+      <div className="max-w-[1200px] mx-auto px-5 py-12 grid md:grid-cols-3 gap-8 text-sm">
+        {/* Brand Information */}
+        <div>
+          <p className="text-2xl font-semibold tracking-tight text-[#0b6b73]">
+            <span className="text-white">Byte</span>
+            <span className="text-[#f08a1c]">Wave</span>
+            <span className="text-white"> Interior</span>
+          </p>
+          <p className="text-white/70 mt-3 max-w-xs leading-relaxed">
+            Stylish, durable furniture and decor to transform your space.
+          </p>
+        </div>
+
+        {/* Explore Links */}
+        <div>
+          <p className="font-medium text-base mb-3 text-white">Explore</p>
+          <ul className="space-y-2 text-white/70">
+            <li>
+              <Link href="#collections" className="hover:text-white transition-colors">
+                Categories
+              </Link>
+            </li>
+            <li>
+              <Link href="#products" className="hover:text-white transition-colors">
+                Shop
+              </Link>
+            </li>
+            <li>
+              <Link href="#blog" className="hover:text-white transition-colors">
+                Blog
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Newsletter Subscription Form */}
+        <form onSubmit={handleSubmit} id="news" className="flex flex-col gap-3">
+          <label htmlFor="em" className="font-medium text-base text-white">
+            Get design offers
+          </label>
+          <input
+            id="em"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Your email"
+            className="rounded-full px-4 py-2.5 text-black bg-white focus:outline-none focus:ring-2 focus:ring-[#f08a1c] text-sm"
+          />
+          <button
+            type="submit"
+            className="bg-[#f08a1c] hover:bg-[#d97712] text-black rounded-full py-2.5 font-medium transition-colors text-sm shadow-sm"
+          >
+            Get Started
+          </button>
+          {statusMsg && (
+            <p id="msg" className="text-emerald-300 text-xs mt-1" role="status">
+              {statusMsg}
+            </p>
+          )}
+        </form>
+      </div>
+
+      <div className="border-t border-white/10 max-w-[1200px] mx-auto px-5">
+        <p className="text-center text-white/50 text-xs py-6">
+          © 2026 ByteWave Interior. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+}

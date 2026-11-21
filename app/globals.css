@@ -1,26 +1,107 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap");
 @import "tailwindcss";
 
+@theme {
+  --color-teal: #0b6b73;
+  --color-teal-dark: #06292d;
+  --color-amber: #f08a1c;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f8f8f8;
+  --ink: #111111;
+  --card: #ffffff;
+  --mint: #e3eeee;
+  --muted: #555555;
+  --teal: #0b6b73;
+  --teal-dark: #06292d;
+  --amber: #f08a1c;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.015em;
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Custom design colors matching ByteWave Interior */
+.text-teal {
+  color: #0b6b73;
+}
+.bg-teal {
+  background-color: #0b6b73;
+}
+.text-teal-dark {
+  color: #06292d;
+}
+.bg-teal-dark {
+  background-color: #06292d;
+}
+.text-amber {
+  color: #f08a1c;
+}
+.bg-amber {
+  background-color: #f08a1c;
+}
+
+.topo {
+  background-color: var(--mint);
+  background-image: radial-gradient(
+    circle at 20% 30%,
+    transparent 0 60px,
+    rgba(0, 0, 0, 0.035) 61px 62px,
+    transparent 63px 90px,
+    rgba(0, 0, 0, 0.035) 91px 92px,
+    transparent 93px 130px,
+    rgba(0, 0, 0, 0.035) 131px 132px,
+    transparent 133px
+  );
+}
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(6, 41, 45, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(6, 41, 45, 0.14);
+}
+
+svg.fx {
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.18));
+}
+
+.arch {
+  border-radius: 200px 200px 200px 200px / 180px 180px 180px 180px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
 }
