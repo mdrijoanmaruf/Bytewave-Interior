@@ -32,28 +32,33 @@ export default function Footer() {
             <span className="text-[#f08a1c]">Wave</span>
             <span className="text-white"> Interior</span>
           </p>
-          <p className="text-white/70 mt-3 max-w-xs leading-relaxed">
-            Stylish, durable furniture and decor to transform your space.
+          <p className="text-white/70 mt-3 max-w-xs leading-relaxed text-xs sm:text-sm">
+            Full-service architecture &amp; luxury interior design studio. Designing bespoke residential, executive, and commercial spaces across Bangladesh.
           </p>
         </div>
 
         {/* Explore Links */}
         <div>
           <p className="font-medium text-base mb-3 text-white">Explore</p>
-          <ul className="space-y-2 text-white/70">
+          <ul className="space-y-2 text-white/70 text-xs sm:text-sm">
             <li>
               <Link href="#collections" className="hover:text-white transition-colors">
-                Categories
+                Spaces &amp; Architecture
               </Link>
             </li>
             <li>
               <Link href="#products" className="hover:text-white transition-colors">
-                Shop
+                Curated Furniture
               </Link>
             </li>
             <li>
-              <Link href="#blog" className="hover:text-white transition-colors">
-                Blog
+              <Link href="#why-us" className="hover:text-white transition-colors">
+                Why ByteWave
+              </Link>
+            </li>
+            <li>
+              <Link href="#contact" className="hover:text-white transition-colors">
+                Book Consultation
               </Link>
             </li>
           </ul>
@@ -62,15 +67,18 @@ export default function Footer() {
         {/* Newsletter Subscription Form */}
         <form onSubmit={handleSubmit} id="news" className="flex flex-col gap-3">
           <label htmlFor="em" className="font-medium text-base text-white">
-            Get design offers
+            Book a Free Design Consultation
           </label>
+          <p className="text-white/60 text-xs">
+            Leave your email or contact number. Our lead architect will reach out within 24 hours.
+          </p>
           <input
             id="em"
-            type="email"
+            type="text"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Your email"
+            placeholder="Your email or phone number"
             className="rounded-full px-4 py-2.5 text-black bg-white focus:outline-none focus:ring-2 focus:ring-[#f08a1c] text-sm"
           />
           <motion.button
@@ -79,7 +87,7 @@ export default function Footer() {
             type="submit"
             className="bg-[#f08a1c] hover:bg-[#d97712] text-black rounded-full py-2.5 font-medium transition-colors text-sm shadow-sm cursor-pointer"
           >
-            Get Started
+            Request Consultation
           </motion.button>
           {statusMsg && (
             <p id="msg" className="text-emerald-300 text-xs mt-1" role="status">

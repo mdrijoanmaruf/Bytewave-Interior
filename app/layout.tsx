@@ -4,8 +4,9 @@ import Footer from "@/Components/Shared/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ByteWave Interior | Find Your Signature Seat",
-  description: "Stylish, durable furniture and decor to transform your space.",
+  title: "ByteWave Interior | Crafting Signature Spaces for Modern Living",
+  description:
+    "Full-service residential and commercial interior architecture, space planning, and bespoke handcrafted furnishings.",
 };
 
 export default function RootLayout({

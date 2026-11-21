@@ -1,42 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 export default function WhyChooseUs() {
-  const [customerCount, setCustomerCount] = useState(0);
-  const [productCount, setProductCount] = useState(0);
-
-  useEffect(() => {
-    // Animate stats numbers smoothly
-    const customerTimer = setInterval(() => {
-      setCustomerCount((prev) => {
-        if (prev >= 50) {
-          clearInterval(customerTimer);
-          return 50;
-        }
-        return prev + 2;
-      });
-    }, 40);
-
-    const productTimer = setInterval(() => {
-      setProductCount((prev) => {
-        if (prev >= 8) {
-          clearInterval(productTimer);
-          return 8;
-        }
-        return prev + 1;
-      });
-    }, 70);
-
-    return () => {
-      clearInterval(customerTimer);
-      clearInterval(productTimer);
-    };
-  }, []);
-
   return (
-    <section className="relative max-w-[1200px] mx-auto px-5 py-16">
+    <section id="why-us" className="relative max-w-[1200px] mx-auto px-5 py-16">
       <div className="grid lg:grid-cols-2 gap-10 items-center">
         {/* Left Information */}
         <motion.div
@@ -46,15 +14,14 @@ export default function WhyChooseUs() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="font-serif font-semibold text-3xl sm:text-4xl leading-tight text-[#111111]">
-            What Makes Us
+            Why Choose ByteWave
             <br />
-            Different?
+            For Your Interior?
           </h2>
           <p className="text-xs sm:text-sm text-[var(--muted)] max-w-sm mt-4 leading-relaxed">
-            We believe that quality furniture should be stylish, durable, and
-            affordable. With a focus on craftsmanship, modern design and
-            customer satisfaction, we bring you the best selection to
-            transform your space effortlessly.
+            We provide full-cycle interior solutions: from architectural space
+            planning and photorealistic 3D visualization to turnkey site
+            execution, bespoke joinery, and custom furnishings that stand the test of time.
           </p>
 
           <div className="flex gap-4 mt-8">
@@ -63,16 +30,16 @@ export default function WhyChooseUs() {
               transition={{ duration: 0.2 }}
               className="bg-teal text-white rounded-xl p-4 w-40 h-36 flex flex-col justify-between shadow-md"
             >
-              <span className="text-xs font-medium opacity-90">• Happy Customer</span>
-              <span className="text-3xl font-semibold">{customerCount}k+</span>
+              <span className="text-xs font-medium opacity-90">• Spaces Designed</span>
+              <span className="text-3xl font-semibold">850+</span>
             </motion.div>
             <motion.div
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.2 }}
               className="card p-4 w-40 h-36 flex flex-col justify-between rounded-xl shadow-md border border-black/5"
             >
-              <span className="text-xs font-medium text-[var(--muted)]">• Our Quality Products</span>
-              <span className="text-3xl font-semibold text-[#111111]">{productCount}k+</span>
+              <span className="text-xs font-medium text-[var(--muted)]">• Custom Furnishings</span>
+              <span className="text-3xl font-semibold text-[#111111]">3.5k+</span>
             </motion.div>
           </div>
         </motion.div>

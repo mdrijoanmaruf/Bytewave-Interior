@@ -1,182 +1,114 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
+
+const services = [
+  {
+    title: "Residential Design",
+    desc: "Comfortable, functional, and personalized living spaces.",
+    image: "/products/service-residential.jpg",
+    icon: (
+      <svg className="w-3.5 h-3.5 text-[#0b6b73]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+      </svg>
+    ),
+  },
+  {
+    title: "Commercial Spaces",
+    desc: "Productive and inspiring work environments.",
+    image: "/products/service-commercial.jpg",
+    icon: (
+      <svg className="w-3.5 h-3.5 text-[#0b6b73]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+      </svg>
+    ),
+  },
+  {
+    title: "Space Planning",
+    desc: "Smart, efficient, and purposeful layouts.",
+    image: "/products/service-planning.jpg",
+    icon: (
+      <svg className="w-3.5 h-3.5 text-[#0b6b73]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+      </svg>
+    ),
+  },
+  {
+    title: "Curated Furniture",
+    desc: "Handpicked, high-quality furnishings for modern homes.",
+    image: "/products/service-furniture.jpg",
+    icon: (
+      <svg className="w-3.5 h-3.5 text-[#0b6b73]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+      </svg>
+    ),
+  },
+];
 
 export default function Collections() {
   return (
-    <section
-      id="collections"
-      className="max-w-[1200px] mx-auto px-5 pt-20 sm:pt-32 pb-16 text-center"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.6 }}
-      >
-        <h2 className="font-serif font-semibold text-3xl sm:text-4xl">
-          Explore Our Collections
-        </h2>
-        <p className="text-sm text-[var(--muted)] max-w-md mx-auto mt-4 leading-relaxed">
-          Browse our wide range of furniture categories, carefully designed to
-          bring comfort, style, and functionality to your home.
-        </p>
-        <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} className="inline-block">
-          <Link
-            href="#products"
-            className="inline-block mt-6 bg-black text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-neutral-800 transition-colors shadow-sm"
-          >
-            All Categories
-          </Link>
-        </motion.div>
-      </motion.div>
-
-      <div className="grid md:grid-cols-12 gap-5 mt-12 text-left">
-        {/* Bedroom card (spans 5 cols, 2 rows) */}
-        <motion.article
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: 0.05 }}
-          whileHover={{ y: -6, transition: { duration: 0.2 } }}
-          className="card md:col-span-5 md:row-span-2 p-7 min-h-[420px] relative overflow-hidden flex flex-col justify-between"
-        >
-          <div>
-            <h3 className="font-serif text-3xl font-semibold leading-tight text-[#111111]">
-              Bed Room{" "}
-              <span className="align-middle text-xs bg-amber text-white rounded-full px-2.5 py-1 font-sans font-medium">
-                15
-              </span>
-              <br />
-              <span className="pl-12">Furniture</span>
-            </h3>
-            <p className="text-[15px] mt-6 text-[var(--muted)] leading-relaxed">
-              Trending or Best-Selling furniture items
-              <br />
-              Product Collection
-            </p>
+    <section id="collections" className="max-w-[1240px] mx-auto px-5 sm:px-6 pt-12 sm:pt-16 pb-16 sm:pb-20">
+      <div className="grid lg:grid-cols-[280px_1fr] gap-8 xl:gap-10 items-start">
+        {/* Left Column: Heading, description, and button */}
+        <div className="text-left">
+          <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-neutral-800 uppercase">
+            <span className="w-6 h-[2px] bg-[#0b6b73] inline-block" />
+            <span>OUR EXPERTISE</span>
           </div>
-          <svg
-            className="w-full max-w-[280px] mx-auto mt-6"
-            width="280"
-            height="150"
-            viewBox="0 0 280 150"
-            aria-hidden="true"
-          >
-            <path d="M50 150V30q90-40 180 0v120z" fill="#3c3c3c" />
-            <rect x="25" y="90" width="230" height="45" rx="10" fill="#e0e0e0" />
-            <rect x="40" y="75" width="200" height="35" rx="10" fill="#8c2f35" />
-          </svg>
-        </motion.article>
-
-        {/* Office Chair card (4 cols) */}
-        <motion.article
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          whileHover={{ y: -6, transition: { duration: 0.2 } }}
-          className="card md:col-span-4 p-6 min-h-[200px] relative overflow-hidden"
-        >
-          <h3 className="font-serif text-2xl font-semibold leading-tight text-[#111111]">
-            Office Chair{" "}
-            <span className="text-xs bg-black text-white rounded-full px-2 py-1 font-sans font-medium">
-              15
-            </span>
+          <h2 className="font-serif font-bold text-3xl sm:text-4xl text-neutral-900 leading-tight mt-3">
+            Designing Spaces
             <br />
-            <span className="pl-16">Furniture</span>
-          </h3>
-          <svg
-            className="absolute right-4 bottom-2"
-            width="110"
-            height="140"
-            viewBox="0 0 110 140"
-            aria-hidden="true"
-          >
-            <rect x="25" y="5" width="60" height="55" rx="26" fill="#ec8f9d" />
-            <rect x="18" y="62" width="74" height="24" rx="10" fill="#e6788a" />
-            <path
-              d="M55 86v32M20 130h70M55 118l-35 12M55 118l35 12"
-              stroke="#333"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-          </svg>
-        </motion.article>
+            That Inspire
+          </h2>
+          <p className="text-xs sm:text-sm text-neutral-600 mt-4 leading-relaxed">
+            From concept to completion, we create thoughtful, functional, and beautiful interiors tailored to your lifestyle.
+          </p>
+          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }} className="inline-block mt-6">
+            <Link
+              href="#contact"
+              className="inline-flex items-center gap-2 border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-colors shadow-sm"
+            >
+              <span>View All Services</span>
+              <span>→</span>
+            </Link>
+          </motion.div>
+        </div>
 
-        {/* Office Table card (3 cols) */}
-        <motion.article
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          whileHover={{ y: -6, transition: { duration: 0.2 } }}
-          className="card md:col-span-3 p-6 min-h-[200px] relative overflow-hidden"
-        >
-          <h3 className="font-serif text-2xl font-semibold leading-tight text-[#111111]">
-            Office Table{" "}
-            <span className="text-xs bg-black text-white rounded-full px-2 py-1 font-sans font-medium">
-              15
-            </span>
-            <br />
-            <span className="pl-10">Furniture</span>
-          </h3>
-          <svg
-            className="absolute right-4 bottom-2"
-            width="100"
-            height="100"
-            viewBox="0 0 100 100"
-            aria-hidden="true"
-          >
-            <rect x="10" y="30" width="80" height="60" rx="4" fill="#d6b48a" />
-            <rect x="18" y="40" width="64" height="18" fill="#c39a69" />
-            <rect x="18" y="64" width="64" height="18" fill="#c39a69" />
-          </svg>
-        </motion.article>
-
-        {/* Lamp & Table card (4 cols) */}
-        <motion.article
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          whileHover={{ y: -6, transition: { duration: 0.2 } }}
-          className="card md:col-span-4 p-6 min-h-[190px]"
-        >
-          <h3 className="font-serif text-2xl font-semibold leading-tight text-[#111111]">
-            Lamp &amp; Table{" "}
-            <span className="text-xs bg-black text-white rounded-full px-2 py-1 font-sans font-medium">
-              15
-            </span>
-            <br />
-            <span className="pl-20 text-3xl">Furniture</span>
-          </h3>
-        </motion.article>
-
-        {/* Plant / decor card (3 cols) */}
-        <motion.article
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          whileHover={{ y: -6, transition: { duration: 0.2 } }}
-          className="card md:col-span-3 p-6 min-h-[190px] relative overflow-hidden"
-        >
-          <svg
-            className="absolute right-2 bottom-0"
-            width="150"
-            height="130"
-            viewBox="0 0 150 130"
-            aria-hidden="true"
-          >
-            <path
-              d="M70 30q30 20 60 0 -10 40-30 55M20 40q30-20 40 30"
-              fill="#4c7a38"
-            />
-            <rect x="20" y="70" width="70" height="50" rx="12" fill="#a5d3dc" />
-          </svg>
-        </motion.article>
+        {/* Right 4 Services Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          {services.map((item, idx) => (
+            <motion.div
+              key={idx}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="bg-white rounded-2xl p-3 shadow-sm border border-neutral-100 flex flex-col justify-between"
+            >
+              <div className="relative h-32 sm:h-36 w-full rounded-xl overflow-hidden shadow-inner">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 25vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="pt-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-md bg-[#e6f4f5] flex items-center justify-center shrink-0">
+                    {item.icon}
+                  </div>
+                  <h3 className="font-bold text-sm text-neutral-900">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="text-[11px] text-neutral-500 mt-1.5 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

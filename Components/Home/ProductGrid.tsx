@@ -6,60 +6,68 @@ import { motion } from "framer-motion";
 
 const products = [
   {
-    name: "Folding Side Table",
-    image: "/products/folding-side-table.jpg",
-    price: "৳130.00",
-    originalPrice: "৳150.00",
-    isNew: false,
-  },
-  {
-    name: "Walnut Nightstand",
-    image: "/products/walnut-nightstand.jpg",
-    price: "৳130.00",
-    originalPrice: "৳150.00",
-    isNew: false,
-  },
-  {
-    name: "Teak Deck Chair",
+    name: "Teakwood Deck Lounge Chair",
     image: "/products/teak-deck-chair.jpg",
-    price: "৳130.00",
-    originalPrice: "৳150.00",
+    price: "৳22,500",
+    originalPrice: "৳26,000",
     isNew: false,
+    category: "Lounge Seating",
   },
   {
-    name: "Oak Storage Cabinet",
+    name: "Solid Walnut Floating Nightstand",
+    image: "/products/walnut-nightstand.jpg",
+    price: "৳16,500",
+    originalPrice: "৳19,000",
+    isNew: false,
+    category: "Bedroom Joinery",
+  },
+  {
+    name: "Folding Accent Side Table",
+    image: "/products/folding-side-table.jpg",
+    price: "৳12,800",
+    originalPrice: "৳15,000",
+    isNew: false,
+    category: "Custom Accents",
+  },
+  {
+    name: "Fluted Oak Storage Credenza",
     image: "/products/oak-storage-cabinet.jpg",
-    price: "৳130.00",
-    originalPrice: "৳150.00",
+    price: "৳36,000",
+    originalPrice: "৳42,000",
     isNew: false,
+    category: "Cabinetry",
   },
   {
-    name: "Ladder Shelf Rack",
+    name: "Tiered Architectural Display Shelf",
     image: "/products/ladder-shelf-rack.jpg",
-    price: "৳130.00",
-    originalPrice: "৳150.00",
+    price: "৳18,500",
+    originalPrice: "৳22,000",
     isNew: true,
+    category: "Wall Storage",
   },
   {
-    name: "Linen Lounge Chair",
+    name: "Scandinavian Linen Armchair",
     image: "/products/linen-lounge-chair.jpg",
-    price: "৳130.00",
-    originalPrice: "৳150.00",
+    price: "৳24,000",
+    originalPrice: "৳28,000",
     isNew: true,
+    category: "Living Seating",
   },
   {
-    name: "Table Lamp Stand",
+    name: "Sculptural Brass Table Lamp",
     image: "/products/table-lamp-stand.jpg",
-    price: "৳130.00",
-    originalPrice: "৳150.00",
+    price: "৳8,500",
+    originalPrice: "৳11,000",
     isNew: true,
+    category: "Ambient Lighting",
   },
   {
-    name: "Round Coffee Table",
+    name: "Marble Top Round Coffee Table",
     image: "/products/round-coffee-table.jpg",
-    price: "৳130.00",
-    originalPrice: "৳150.00",
+    price: "৳27,500",
+    originalPrice: "৳32,000",
     isNew: true,
+    category: "Centerpieces",
   },
 ];
 
@@ -80,6 +88,25 @@ export default function ProductGrid() {
 
   return (
     <section id="products" className="max-w-[1200px] mx-auto px-5 pb-16">
+      {/* Section Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.6 }}
+        className="text-center max-w-2xl mx-auto mb-10"
+      >
+        <p className="text-xs uppercase tracking-wider text-teal font-semibold">
+          Curated Interior Elements
+        </p>
+        <h2 className="font-serif font-semibold text-3xl sm:text-4xl text-[#111111] mt-1">
+          Signature Interior Furniture
+        </h2>
+        <p className="text-sm text-[var(--muted)] mt-2 leading-relaxed">
+          Bespoke furnishings custom-engineered and fabricated by our interior studio to harmonize with modern architectural aesthetics.
+        </p>
+      </motion.div>
+
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
         {products.map((product, i) => (
           <motion.article
@@ -105,12 +132,15 @@ export default function ProductGrid() {
             {/* Product Details */}
             <div className="mt-3 flex-1 flex flex-col justify-between">
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-[#111111] line-clamp-1">
+                <p className="text-[10px] text-teal font-medium uppercase tracking-wide">
+                  {product.category}
+                </p>
+                <p className="text-xs sm:text-sm font-semibold text-[#111111] line-clamp-1 mt-0.5">
                   {product.name}
                 </p>
                 <p className="text-[9px] sm:text-[10px] text-amber mt-0.5">
                   ★★★★<span className="text-gray-300">★</span>{" "}
-                  <span className="text-gray-400 font-sans">(1.4K Review)</span>
+                  <span className="text-gray-400 font-sans">(Custom Crafted)</span>
                 </p>
                 <p className="text-xs mt-1.5 text-neutral-800">
                   <s className="text-gray-400 mr-1.5">
@@ -124,17 +154,17 @@ export default function ProductGrid() {
                 whileTap={{ scale: 0.94 }}
                 type="button"
                 onClick={() => handleAddToCart(i)}
-                aria-label={`Add ${product.name} to cart`}
+                aria-label={`Add ${product.name} to project`}
                 className="mt-3 text-[10px] border border-black/10 rounded px-2.5 py-1.5 hover:bg-teal hover:text-white transition-colors self-start font-medium cursor-pointer"
               >
-                {addedIds.includes(i) ? "✓ Added" : "Add to Cart"}
+                {addedIds.includes(i) ? "✓ Added to Project" : "Add to Project"}
               </motion.button>
             </div>
 
             {/* New badge for items index > 3 */}
             {product.isNew && (
               <span className="absolute top-3 right-3 bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-sm z-10">
-                New
+                New Design
               </span>
             )}
           </motion.article>

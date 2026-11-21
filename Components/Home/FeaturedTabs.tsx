@@ -5,35 +5,41 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Tab items matching original HTML with real images
+// Tab items matching interior design projects and bespoke furniture pieces
 const tabsData = [
   {
-    name: "Royal office chair 58c red color",
+    name: "Executive Ergonomic Armchair 58C",
     image: "/products/royal-office-chair.jpg",
+    price: "৳34,000",
   },
   {
-    name: "Wooden shelf cabinet 24c",
+    name: "Fluted Architectural Cabinet 24C",
     image: "/products/oak-storage-cabinet.jpg",
+    price: "৳42,000",
   },
   {
-    name: "Velvet lounge chair 12b",
+    name: "Velvet Lounge Accent Chair 12B",
     image: "/products/velvet-lounge-chair.jpg",
+    price: "৳28,500",
   },
   {
-    name: "Teal accent armchair 40d",
+    name: "Teal Velvet Accent Armchair 40D",
     image: "/products/teal-accent-armchair.jpg",
+    price: "৳26,000",
   },
   {
-    name: "Oak side table 09a",
+    name: "Solid Oak Minimalist Side Table 09A",
     image: "/products/folding-side-table.jpg",
+    price: "৳15,000",
   },
   {
-    name: "Round dining table 77k",
+    name: "Travertine Round Dining Table 77K",
     image: "/products/round-coffee-table.jpg",
+    price: "৳48,000",
   },
 ];
 
-const tabLabels = ["Best Seller", "New Arrivals", "Most Viewed"];
+const tabLabels = ["Living Spaces", "Executive Suites", "Bespoke Joinery"];
 
 export default function FeaturedTabs() {
   const [activeTab, setActiveTab] = useState(0);
@@ -72,7 +78,7 @@ export default function FeaturedTabs() {
         <div className="relative w-full h-32 rounded-xl overflow-hidden mb-3 shadow-sm">
           <Image
             src="/products/fancy-sofa-set.jpg"
-            alt="Fancy Sofa Set"
+            alt="Bespoke Sectional Sofa Suite"
             fill
             sizes="260px"
             className="object-cover"
@@ -80,18 +86,18 @@ export default function FeaturedTabs() {
         </div>
         <div>
           <h3 className="font-serif font-semibold text-xl text-[#111111]">
-            Fancy Sofa set
+            Bespoke Sofa Suite
           </h3>
           <p className="text-[11px] text-[var(--muted)] mt-1 leading-relaxed">
-            We believe that quality furniture should.
+            Custom-built for luxury residential living spaces with stain-resistant fabric.
           </p>
         </div>
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <Link
-            href="#products"
+            href="#contact"
             className="inline-block mt-4 bg-black hover:bg-neutral-800 text-white text-[11px] font-medium px-5 py-2 rounded-full transition-colors shadow-sm"
           >
-            Shop Now
+            Inquire Now
           </Link>
         </motion.div>
       </motion.div>
@@ -155,13 +161,13 @@ export default function FeaturedTabs() {
                   <p className="text-[12px] font-medium text-neutral-800 line-clamp-1">
                     {item.name}
                   </p>
-                  <p className="text-xs font-semibold text-black mt-1">৳90.00</p>
+                  <p className="text-xs font-semibold text-black mt-1">{item.price}</p>
                 </div>
                 <motion.button
                   whileTap={{ scale: 0.9 }}
                   type="button"
                   onClick={() => handleAddToCart(item.name)}
-                  aria-label={`Add ${item.name} to cart`}
+                  aria-label={`Add ${item.name} to project`}
                   className="w-7 h-7 rounded-full bg-teal hover:bg-[#085258] text-white text-xs grid place-items-center shrink-0 transition-colors shadow-sm font-bold cursor-pointer"
                 >
                   {addedNames.includes(item.name) ? "✓" : "+"}

@@ -15,12 +15,12 @@ export default function DiscountBanner() {
       >
         <div className="text-white z-10 max-w-md">
           <p className="text-[11px] font-semibold tracking-wider text-amber uppercase">
-            Weekend Discount
+            Complimentary Design Consultation
           </p>
           <h2 className="font-serif font-semibold text-3xl sm:text-4xl leading-tight mt-1 text-white">
-            Handcrafted Furniture
+            Ready to Transform
             <br />
-            and Home Decor
+            Your Home or Office?
           </h2>
           <motion.div
             whileHover={{ scale: 1.05 }}
@@ -28,10 +28,10 @@ export default function DiscountBanner() {
             className="inline-block mt-5"
           >
             <Link
-              href="#products"
+              href="#contact"
               className="inline-block bg-amber hover:bg-[#d97712] text-black text-xs font-semibold px-6 py-2.5 rounded-full transition-colors shadow-sm"
             >
-              Shop Now
+              Book a Consultation
             </Link>
           </motion.div>
         </div>
